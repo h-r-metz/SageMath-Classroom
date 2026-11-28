@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orthogonalitätsrelationen von Sinus und Cosinus</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Orthogonalitätsrelationen von Sinus und Cosinus</h2>
+    <h3>Einige Beispiele</h3>
+    <div class="sage">
+        <script type="text/x-sage">
+p1 = plot(sin(x)*sin(2*x), x, 0, 2*pi, fill="axis")
+p2 = plot(cos(x)*cos(2*x), x, 0, 2*pi, fill="axis")
+p3 = plot(sin(x)*cos(2*x), x, 0, 2*pi, fill="axis")
+p4 = plot(cos(x)*sin(3*x), x, 0, 2*pi, fill="axis")
+graphics_array([[p1,p2],[p3,p4]])
+        </script>
+    </div>
+</body>
+</html>

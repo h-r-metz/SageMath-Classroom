@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paraboloid, Höhenliniendiagramm</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Paraboloid, Höhenliniendiagramm</h2>
+    <h3>Beschriftung, Farbschema, Legende</h3>
+    <div class="sage">
+        <script type="text/x-sage">
+var("x, y")
+contour_plot(1-x^2-y^2, (x,-3,3), (y,-3,3),
+             contours=10,
+             cmap="summer", fill=True, colorbar=True,
+             axes=True, gridlines=True,
+             labels=True, label_colors="black", label_fontsize=12)
+        </script>
+    </div>
+</body>
+</html>

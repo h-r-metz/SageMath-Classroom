@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurven im Raum</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Die Schraubenlinie</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+var("t")
+P1=line3d([(cos(t),sin(t),0) for t in srange(0,6.4,.1)],
+          radius=.01, color="red")
+P2=line3d([(cos(t),sin(t),0.2*t) for t in srange(0,6.4,.1)],
+          radius=.01, color="blue")
+show(P1+P2)
+        </script>
+    </div>
+</body>
+</html>

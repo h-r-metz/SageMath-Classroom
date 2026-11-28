@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Richtungsfeld mit Funktionskurven</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Richtungsfeld mit Funktionskurven</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+var("x,y")
+R = plot_slope_field(0.5*x-y, (x,-2,2), (y,-2,2))
+F1 = plot(0.5*x-0.5, (x,-2,2), ymin=-2, ymax=2)
+F2 = plot(exp(-x)+0.5*x-0.5, (x,-2,2), ymin=-2, ymax=2)
+P = R + F1 + F2
+P.show()
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Runge-Kutta-Verfahren</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Runge-Kutta-Verfahren</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+var("x, y")
+#help(desolve_rk4) # Zum Aufruf der Hilfe das "#" vor "help..." löschen.
+desolve_rk4(x*y, y, ivar=x, ics=[0,1], end_points=1, step=0.2)
+        </script>
+    </div>
+</body>
+</html>

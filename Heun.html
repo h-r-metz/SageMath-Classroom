@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heun-Verfahren</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Heun-Verfahren</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+var("x, y")
+f(x,y) = x*y                     # rechte Seite der Dgl y' = f(x,y)
+x0 = 0; y0 = 1; h = 0.2; n = 5   # Anfangswerte, Schrittweite, Iterationen
+print(x0,y0)
+for j in [1..n]:
+    p = f(x0,y0)
+    xi = x0 + h
+    yi = y0 + h*p
+    q = f(xi,yi)
+    yi = y0 + h*(p+q)/2
+    print(xi,yi)
+    x0 = xi
+    y0 = yi
+        </script>
+    </div>
+</body>
+</html>

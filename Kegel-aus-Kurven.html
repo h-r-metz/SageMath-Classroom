@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ein Kegel aus Kurven</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Ein Kegel aus Kurven</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+var("t, phi")
+P=line3d([(cos(t),sin(t),0) for t in srange(0,6.4,.1)],
+         radius=.01, color="red")
+for phi in srange(0,2*pi,2*pi/20):
+    P+=line3d([(t*cos(t)*cos(phi)+t*sin(t)*(-1)*sin(phi),
+                t*cos(t)*sin(phi)+t*sin(t)*cos(phi),
+                t) for t in srange(0,6.4,.1)],
+              radius=.01, color="blue")
+show(P)
+        </script>
+    </div>
+    <h2>Ein Kegel aus Kurven - Variante</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+var("t, phi")
+P=line3d([(cos(t),sin(t),0) for t in srange(0,6.4,.1)],
+         radius=.01, color="red")
+for phi in srange(0,2*pi,2*pi/20):
+    P+=line3d([((t+1)*(cos(t)*cos(phi)+sin(t)*(-1)*sin(phi)),
+                (t+1)*(cos(t)*sin(phi)+sin(t)*cos(phi)),
+                t) for t in srange(0,6.4,.1)],
+              radius=.01, color="blue")
+show(P)
+        </script>
+    </div>
+</body>
+</html>

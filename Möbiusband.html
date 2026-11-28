@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Möbiusband</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Möbiusband</h2>
+Siehe auch:
+<menu>
+	<li>Sage Reference Manual: 3D Graphics, Release 7.1
+	<li><a href="https://doc.sagemath.org/html/en/reference/plot3d/sage/plot/plot3d/parametric_plot3d.html">
+		https://doc.sagemath.org/html/en/reference/plot3d/sage/plot/plot3d/parametric_plot3d.html</a>
+</menu>
+    <h3>Mit SageMath-Programm</h3>
+    <div class="sage">
+        <script type="text/x-sage">
+from sage.plot.plot3d.parametric_surface import MoebiusStrip
+MoebiusStrip(10,5,plot_points=200, color="red")
+        </script>
+    </div>
+</body>
+</html>

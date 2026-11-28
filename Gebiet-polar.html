@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurven mit Polarkoordinaten</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Kurven mit Polarkoordinaten</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+var("phi")
+f1 = 1
+f2 = 1+phi
+polar_plot([f1, f2], (phi, 0, pi), color=["blue", "black"],
+           fill=f2, fillcolor="red", fillalpha=.2)
+        </script>
+    </div>
+</body>
+</html>

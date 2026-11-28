@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newton-Verfahren</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Newton-Verfahren</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+f(x) = x + exp(x)
+x0 = -0.5
+print(x0)
+f_abl = diff(f,x)
+for j in [1..5]:
+    xi = N( x0 - (f/f_abl)(x0), digits=25 )
+    print(xi)
+    x0 = xi
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fourierreihe</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Fourierreihe</h2>
+    <h3>Beispiel Rechteckfunktion</h3>
+    <div class="sage">
+        <script type="text/x-sage">
+plot((4/pi)*sum(sin((2*n+1)*x)/(2*n+1) for n in (0..10)), (x, -2*pi, 4*pi))
+        </script>
+    </div>
+</body>
+</html>

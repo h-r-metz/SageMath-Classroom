@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simpson-Regel</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Simpson-Regel</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+f(x) = exp(x)           # Integrand
+a = 0; b = 1; n = 5     # Unter- und Obergrenze, Teilintervalle
+h = (b-a)/n
+s = 0
+x = a
+for j in [1..n]:
+    s = s + N( f(x) + 4*f(x+h/2) + f(x+h), digits=25 )
+    x = x+h
+s = s*h/6
+print(s)
+        </script>
+    </div>
+</body>
+</html>

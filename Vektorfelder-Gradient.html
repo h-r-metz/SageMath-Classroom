@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Höhenlinien und Gradientenfeld</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Höhenlinien und Gradientenfeld</h2>
+    <h3>Skalarfeld stellt Paraboloid dar</h3>
+    <div class="sage">
+        <script type="text/x-sage">
+var("x, y")
+P = contour_plot( 1-x^2-y^2, (x, -2, 2), (y, -2, 2),
+                 contours=8, cmap=["red"], fill=False,
+                 axes=True, labels=False)
+P += plot_vector_field( (-2*x, -2*y), (x, -2, 2), (y, -2, 2),
+                       plot_points=20, aspect_ratio=1 )
+show(P)
+        </script>
+    </div>
+    <h2>Höhenlinien und Gradientenfeld</h2>
+    <h3>Skalarfeld stellt Sattelfläche dar</h3>
+    <div class="sage">
+        <script type="text/x-sage">
+var("x, y")
+P = contour_plot( x^2-y^2, (x, -2, 2), (y, -2, 2),
+                 contours=8, cmap=["red"], fill=False,
+                 axes=True, labels=False)
+P += plot_vector_field( (2*x, -2*y), (x, -2, 2), (y, -2, 2),
+                       plot_points=20, aspect_ratio=1 )
+show(P)
+        </script>
+    </div>
+</body>
+</html>

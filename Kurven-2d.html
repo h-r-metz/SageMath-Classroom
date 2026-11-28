@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurven in der Ebene</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Eine parameterabhängige Kurve in der Ebene</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+var("t")
+x = cos(t)+cos(7*t)/3
+y = sin(t)+sin(7*t)/3
+g = parametric_plot((x, y), (t, 0, 2*pi))
+g.show(aspect_ratio=1)
+        </script>
+    </div>
+    <h2>Die Rollkurve (Zykloide)</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+var("phi")
+x = phi-sin(phi)
+y = 1-cos(phi)
+g = parametric_plot((x, y), (phi, 0, 6*pi))
+g.show(aspect_ratio=1)
+        </script>
+    </div>
+</body>
+</html>

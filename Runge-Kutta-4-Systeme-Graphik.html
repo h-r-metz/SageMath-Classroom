@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Runge-Kutta-Verfahren für Systeme, Graphik</title>
+    <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            sagecell.makeSagecell({
+                inputLocation: ".sage"
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 2rem;
+        }
+        h2, h3 {
+            color: #ba0040;
+        }
+    </style>
+</head>
+<body>
+    <h2>Runge-Kutta-Verfahren für Systeme, Graphik</h2>
+    <div class="sage">
+        <script type="text/x-sage">
+var("x, y, t")
+#help(desolve_system_rk4) # Zum Aufruf der Hilfe das "#" vor "help..." löschen.
+Liste = desolve_system_rk4([x*(1-y),y*(0.5*x-1)], [x,y], ivar=t, ics=[0,1,0.5], end_points=10, step=0.1)
+L1 = [ [i,j] for i,j,k in Liste]
+L2 = [ [i,k] for i,j,k in Liste]
+P1 = list_plot(L1,color="brown") + line(L1,color="brown")
+P2 = list_plot(L2,color="red") + line(L2,color="red")
+# Graphik mit Punkten/list_plot() und Linien/line()
+show( P1 + P2 ) # Funktionen x(t) und y(t)
+L3 = [ [j,k] for i,j,k in Liste]
+show( line(L3) ) # Phasenraum-Trajektorie
+        </script>
+    </div>
+</body>
+</html>
