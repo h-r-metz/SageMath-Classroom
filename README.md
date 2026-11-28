@@ -1,3 +1,8 @@
+**Dieses Repository ist vorübergehend archiviert.**
+Die Entwicklung pausiert aktuell, sodass vorerst keine Issues
+oder Pull Requests bearbeitet werden. Eine Wiederaufnahme zu
+einem späteren Zeitpunkt ist möglich.
+
 # SageMath-Classroom
 
 ## Rechnungen und Veranschaulichungen mit SageMath für den Einsatz in der Lehre
