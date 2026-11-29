@@ -1,7 +1,4 @@
-**Dieses Repository ist vorübergehend archiviert.**
-Die Entwicklung pausiert aktuell, sodass vorerst keine Issues
-oder Pull Requests bearbeitet werden. Eine Wiederaufnahme zu
-einem späteren Zeitpunkt ist möglich.
+**Dieses Repository ist archiviert.**
 
 # SageMath-Classroom
 
