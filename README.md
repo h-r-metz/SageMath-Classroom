@@ -1,5 +1,3 @@
-**Dieses Repository ist archiviert.**
-
 # SageMath-Classroom
 
 ## Rechnungen und Veranschaulichungen mit SageMath für den Einsatz in der Lehre
